@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EMREINK TATTOO | Premium Tattoo Studio</title>
-<meta name="description" content="EmreInk Tattoo - Özgün dövme tasarımları ve özel çalışmalar.">
+<meta name="description" content="EmreInk Tattoo - Realistic tattoo art and custom designs.">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -14,32 +14,25 @@ body{background:#090909;color:#f5f2eb;font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
 .wrap{width:90%;max-width:1200px;margin:auto}
 
-nav{
-height:75px;position:sticky;top:0;z-index:10;
-background:#090909f5;border-bottom:1px solid #42351f
-}
-.nav{display:flex;align-items:center;justify-content:space-between;height:100%}
+nav{height:75px;position:sticky;top:0;z-index:10;background:#090909f5;border-bottom:1px solid #40321e}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
 .logo{font-size:23px;font-weight:900;letter-spacing:2px}
 .logo span,.gold{color:#c6a66a}
 .links{display:flex;gap:25px;font-size:13px;color:#ddd}
 .links a:hover{color:#c6a66a}
 
 .hero{
-min-height:610px;display:flex;align-items:center;
-background:radial-gradient(ellipse at 80% 40%,#57452b55,transparent 45%),
-linear-gradient(110deg,#090909 20%,#17130d 100%);
-border-bottom:1px solid #332819
+min-height:620px;display:flex;align-items:center;
+background:linear-gradient(90deg,#090909 5%,#090909dd 45%,#09090944 100%),
+url('https://images.unsplash.com/photo-1645384816403-bf9913531c0d?auto=format&fit=crop&w=1800&q=85') center 35%/cover;
 }
-.hero-content{padding:100px 0;max-width:750px}
+.hero-content{padding:100px 0;max-width:700px}
 .eyebrow{color:#c6a66a;letter-spacing:5px;font-size:12px;margin-bottom:22px}
-h1{font-size:clamp(45px,8vw,90px);line-height:1.02}
-.hero p{color:#c3c3c3;font-size:17px;margin:25px 0;max-width:500px;line-height:1.7}
+h1{font-size:clamp(45px,8vw,88px);line-height:1.03}
+.hero p{color:#ddd;font-size:17px;margin:25px 0;max-width:500px;line-height:1.7}
 
-.btn{
-display:inline-block;padding:15px 25px;background:#b99a61;
-color:#090909;font-weight:bold;border-radius:3px;margin:5px 8px 5px 0
-}
-.btn.outline{background:transparent;border:1px solid #b99a61;color:#e4c58c}
+.btn{display:inline-block;padding:15px 24px;background:#b99a61;color:#090909;font-weight:bold;border-radius:3px;margin:5px 8px 5px 0}
+.btn.outline{background:transparent;border:1px solid #c6a66a;color:#e4c58c}
 
 section{padding:85px 0}
 .heading{text-align:center;margin-bottom:42px}
@@ -48,29 +41,20 @@ section{padding:85px 0}
 .heading p{color:#999;margin-top:12px}
 
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.design-card{
-position:relative;min-height:370px;overflow:hidden;
-background:radial-gradient(circle at center,#29251e,#101010 75%);
-border:1px solid #55452c;display:flex;align-items:center;
-justify-content:center;padding:28px;transition:.3s
-}
-.design-card:hover{border-color:#c6a66a;transform:translateY(-5px)}
-.design-card svg{
-width:100%;height:285px;max-width:270px;
-stroke:#e5d5b5;fill:none;stroke-width:1.7;
-stroke-linecap:round;stroke-linejoin:round
-}
-.design-card .name{
-position:absolute;bottom:15px;left:0;width:100%;
-text-align:center;color:#c6a66a;font-size:11px;letter-spacing:3px
+.gallery figure{height:390px;overflow:hidden;background:#171717;border:1px solid #443722;position:relative}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{
+position:absolute;bottom:0;left:0;right:0;
+padding:18px 12px;
+background:linear-gradient(transparent,#000e);
+color:#e4c58c;font-size:12px;letter-spacing:2px;
 }
 
-.instagram{
-background:#111;text-align:center;
-border-top:1px solid #29251c;border-bottom:1px solid #29251c
-}
+.instagram{text-align:center;background:#111;border-top:1px solid #29251c;border-bottom:1px solid #29251c}
 .instagram h2{font-size:clamp(25px,5vw,38px);margin:15px 0}
-.instagram p{color:#aaa;margin-bottom:25px}
+.instagram p{color:#aaa;margin-bottom:25px;line-height:1.7}
+
 .contact{text-align:center}
 .contact h2{font-size:38px;margin:15px 0}
 .contact p{color:#aaa;line-height:1.7}
@@ -79,16 +63,14 @@ footer{border-top:1px solid #29251c;padding:25px;text-align:center;color:#777;fo
 @media(max-width:750px){
 .links{gap:12px;font-size:11px}
 .logo{font-size:17px}
-.hero{min-height:520px}
+.hero{min-height:540px;background-position:60% center}
 .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
-.design-card{min-height:290px;padding:15px}
-.design-card svg{height:220px}
+.gallery figure{height:280px}
 }
 @media(max-width:450px){
 .links{gap:9px}
 .gallery{gap:9px}
-.design-card{min-height:245px;padding:10px}
-.design-card svg{height:190px}
+.gallery figure{height:235px}
 .heading h2{font-size:29px}
 }
 </style>
@@ -112,7 +94,7 @@ footer{border-top:1px solid #29251c;padding:25px;text-align:center;color:#777;fo
 <div class="eyebrow">PREMIUM TATTOO STUDIO</div>
 <h1>ART ON<br><span class="gold">YOUR SKIN.</span></h1>
 <p>Her çizgide bir sanat, her dövmede sana özel bir hikâye.</p>
-<a class="btn" href="#galeri">TASARIMLARI KEŞFET</a>
+<a class="btn" href="#galeri">GALERİYİ KEŞFET</a>
 <a class="btn outline" href="https://www.instagram.com/emreink.tattoo/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
 </div>
 </header>
@@ -122,97 +104,42 @@ footer{border-top:1px solid #29251c;padding:25px;text-align:center;color:#777;fo
 <section id="galeri">
 <div class="wrap">
 <div class="heading">
-<small>EXCLUSIVE DESIGNS</small>
-<h2>DÖVME TASARIMLARI</h2>
-<p>Blackwork • Fine Line • Detailed Art • Custom Designs</p>
+<small>OUR ARTWORK</small>
+<h2>DÖVME GALERİSİ</h2>
+<p>Realism • Black & Grey • Fine Detail • Custom Tattoo</p>
 </div>
 
 <div class="gallery">
 
-<!-- ASLAN -->
-<div class="design-card">
-<svg viewBox="0 0 200 260">
-<path d="M100 20 L115 38 L140 25 L145 55 L175 65 L160 90 L180 115 L155 135 L160 165 L130 175 L120 210 L100 195 L80 210 L70 175 L40 165 L45 135 L20 115 L40 90 L25 65 L55 55 L60 25 L85 38Z"/>
-<path d="M65 75 Q100 48 135 75 L150 110 L140 160 L100 190 L60 160 L50 110Z"/>
-<path d="M65 105 Q80 90 92 108 M108 108 Q120 90 135 105"/>
-<path d="M70 125 L90 130 L100 120 L110 130 L130 125"/>
-<path d="M80 145 Q100 165 120 145 M100 120 L100 145"/>
-<path d="M55 115 L35 125 M145 115 L165 125"/>
-<path d="M70 60 L100 45 L130 60 M70 175 L100 190 L130 175"/>
-</svg>
-<div class="name">THE KING</div>
-</div>
+<figure>
+<img loading="lazy" src="https://images.unsplash.com/photo-1645384816403-bf9913531c0d?auto=format&fit=crop&w=900&q=85" alt="Aslan gerçekçi dövme fotoğrafı">
+<figcaption>REALISM LION</figcaption>
+</figure>
 
-<!-- GÜL -->
-<div class="design-card">
-<svg viewBox="0 0 200 260">
-<path d="M100 105 C65 80 75 45 105 55 C135 30 160 65 125 90 C155 105 135 140 105 125 C75 150 45 120 75 95"/>
-<path d="M100 105 C85 80 110 65 120 85 C140 105 110 120 100 105Z"/>
-<path d="M100 125 Q95 175 110 230"/>
-<path d="M105 165 Q55 135 45 165 Q65 195 105 165Z"/>
-<path d="M108 190 Q145 155 160 185 Q145 215 108 190Z"/>
-<path d="M45 165 Q70 165 105 165 M108 190 Q130 190 160 185"/>
-<path d="M70 70 Q50 45 70 30 M130 65 Q155 35 165 55"/>
-</svg>
-<div class="name">ETERNAL ROSE</div>
-</div>
+<figure>
+<img loading="lazy" src="https://images.unsplash.com/photo-1582852629361-97358478dbbc?auto=format&fit=crop&w=900&q=85" alt="Gül dövmesi">
+<figcaption>ROSE TATTOO</figcaption>
+</figure>
 
-<!-- PUSULA -->
-<div class="design-card">
-<svg viewBox="0 0 200 260">
-<circle cx="100" cy="130" r="83"/>
-<circle cx="100" cy="130" r="69"/>
-<path d="M100 35 L115 115 L165 130 L115 145 L100 225 L85 145 L35 130 L85 115Z"/>
-<path d="M100 60 L108 122 L145 130 L108 138 L100 200 L92 138 L55 130 L92 122Z"/>
-<path d="M100 15 L100 35 M100 225 L100 245 M20 130 L35 130 M165 130 L180 130"/>
-<path d="M100 47 L100 62 M100 198 L100 213 M38 130 L53 130 M147 130 L162 130"/>
-<circle cx="100" cy="130" r="8"/>
-</svg>
-<div class="name">THE COMPASS</div>
-</div>
+<figure>
+<img loading="lazy" src="https://images.unsplash.com/photo-1663859916726-f129ceb2cab4?auto=format&fit=crop&w=900&q=85" alt="Kol dövmesi">
+<figcaption>BLACK & GREY</figcaption>
+</figure>
 
-<!-- YILAN -->
-<div class="design-card">
-<svg viewBox="0 0 200 260">
-<path d="M55 225 C20 190 145 190 135 145 C125 105 40 135 55 85 C65 50 130 50 145 85"/>
-<path d="M145 85 Q175 65 170 95 Q160 120 135 105Z"/>
-<path d="M150 85 L165 78 M150 95 L165 105"/>
-<path d="M165 78 L180 68 M165 105 L180 115"/>
-<circle cx="158" cy="88" r="3"/>
-<path d="M55 80 Q35 65 25 80 M55 80 Q40 100 25 95"/>
-<path d="M70 135 Q90 145 110 135 M80 165 Q100 175 120 165"/>
-<path d="M55 225 L40 240 M55 225 L70 240"/>
-</svg>
-<div class="name">THE SERPENT</div>
-</div>
+<figure>
+<img loading="lazy" src="https://images.unsplash.com/photo-1661969032714-09ed2c7fe10d?auto=format&fit=crop&w=900&q=85" alt="Dövme sanat çalışması">
+<figcaption>ARTWORK</figcaption>
+</figure>
 
-<!-- MELEK KANADI -->
-<div class="design-card">
-<svg viewBox="0 0 200 260">
-<path d="M100 225 C80 165 45 100 20 45 C65 65 95 110 100 150"/>
-<path d="M100 225 C120 165 155 100 180 45 C135 65 105 110 100 150"/>
-<path d="M85 185 L45 130 M90 160 L35 105 M95 135 L28 80"/>
-<path d="M115 185 L155 130 M110 160 L165 105 M105 135 L172 80"/>
-<path d="M100 150 L100 225"/>
-<path d="M70 90 Q100 35 130 90"/>
-<path d="M85 105 Q100 80 115 105"/>
-</svg>
-<div class="name">ANGEL WINGS</div>
-</div>
+<figure>
+<img loading="lazy" src="https://images.unsplash.com/photo-1623428953539-16cb19a69e75?auto=format&fit=crop&w=900&q=85" alt="Detaylı dövme">
+<figcaption>FINE DETAIL</figcaption>
+</figure>
 
-<!-- EJDERHA -->
-<div class="design-card">
-<svg viewBox="0 0 200 260">
-<path d="M45 220 C15 180 75 155 120 175 C165 195 175 140 125 120 C80 100 40 125 55 80 C70 40 135 40 155 75"/>
-<path d="M155 75 Q185 55 180 90 L160 110 L140 100Z"/>
-<path d="M160 75 L175 60 M150 100 L175 115"/>
-<path d="M55 80 L25 55 L65 60 M80 95 L45 110"/>
-<path d="M90 175 L75 215 L110 195 L130 230 L140 190"/>
-<path d="M70 150 Q90 135 110 150 M115 120 Q135 130 145 145"/>
-<circle cx="160" cy="82" r="3"/>
-</svg>
-<div class="name">DRAGON ART</div>
-</div>
+<figure>
+<img loading="lazy" src="https://images.unsplash.com/photo-1665085326630-b01fea9a613d?auto=format&fit=crop&w=900&q=85" alt="Dövme portföy fotoğrafı">
+<figcaption>CUSTOM TATTOO</figcaption>
+</figure>
 
 </div>
 </div>
@@ -230,9 +157,9 @@ footer{border-top:1px solid #29251c;padding:25px;text-align:center;color:#777;fo
 <section class="contact" id="randevu">
 <div class="wrap">
 <div class="eyebrow">CONTACT & BOOKING</div>
-<h2>RANDEVUNU <span class="gold">OLUŞTUR.</span></h2>
-<p>Dövme fikrini konuşmak ve randevu talebi oluşturmak için bize ulaş.</p>
-<a class="btn" href="https://wa.me/905376198001?text=Merhaba%2C%20d%C3%B6vme%20randevusu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WHATSAPP İLE İLETİŞİM</a>
+<h2>İLETİŞİME <span class="gold">GEÇ.</span></h2>
+<p>Dövme fikirleri ve bilgi almak için bize ulaş.</p>
+<a class="btn" href="https://wa.me/905376198001?text=Merhaba%2C%20d%C3%B6vme%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WHATSAPP İLE İLETİŞİM</a>
 <a class="btn outline" href="https://www.instagram.com/emreink.tattoo/" target="_blank" rel="noopener">INSTAGRAM</a>
 </div>
 </section>
