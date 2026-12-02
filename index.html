@@ -6,50 +6,76 @@
 <title>emreink.tattoo | Randevu</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Helvetica,sans-serif;background:#080808;color:#f5f5f5;line-height:1.5}
+:root{--bg:#080808;--card:#111;--line:#292929;--red:#e00000;--muted:#aaa}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#fff;line-height:1.5}
 a{text-decoration:none;color:inherit}
-.container{width:min(1100px,92%);margin:auto}
-nav{position:sticky;top:0;z-index:5;background:rgba(8,8,8,.95);border-bottom:1px solid #292929}
+.container{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:28px;font-weight:900;font-style:italic;letter-spacing:-1px}
-.logo span{color:#e00000}
-.navlinks{display:flex;gap:24px;color:#bbb;font-size:14px}
-.btn{display:inline-block;background:#e00000;color:#fff;border:1px solid #ff3a3a;border-radius:30px;padding:13px 22px;font-weight:700;cursor:pointer}
-.hero{padding:75px 0 45px;background:radial-gradient(circle at 75% 35%,#351010 0,#111 35%,#080808 70%)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
-.kicker{color:#e00000;text-transform:uppercase;letter-spacing:4px;font-size:13px;font-weight:800}
-h1{font-size:clamp(48px,8vw,92px);line-height:.9;margin:15px 0;font-style:italic}
-h1 span{color:#e00000}
-.hero p{color:#aaa;max-width:600px;margin:20px 0 28px;font-size:17px}
-.hero-card{min-height:380px;border:1px solid #333;border-radius:24px;background:linear-gradient(145deg,#171717,#050505);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(224,0,0,.12)}
-.tattoo-mark{font-size:110px;opacity:.8}
-section{padding:70px 0}
+.logo{font-size:25px;font-weight:900;font-style:italic}
+.logo span{color:var(--red)}
+.links{display:flex;gap:22px;color:#bbb;font-size:14px}
+.links a:hover{color:#fff}
+.btn{display:inline-block;background:var(--red);color:#fff;padding:13px 20px;border-radius:10px;font-weight:800}
+.hero{padding:78px 0 55px;background:radial-gradient(circle at 75% 35%,#3a0a0a 0,#111 32%,#080808 70%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
+.kicker{color:#ff4b4b;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:800}
+h1{font-size:clamp(46px,8vw,88px);line-height:.9;margin:12px 0 22px}
+h1 span{color:var(--red)}
+.hero p{color:#aaa;max-width:620px;font-size:17px;margin-bottom:28px}
+.hero-card{min-height:360px;border:1px solid #333;border-radius:26px;background:
+linear-gradient(145deg,#1c1c1c,#090909);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-card:before{content:"";width:230px;height:230px;border:3px solid #444;border-radius:50%;position:absolute;transform:rotate(25deg)}
+.hero-card:after{content:"INK";font-size:86px;font-weight:900;font-style:italic;color:#222;position:absolute}
+.needle{position:relative;z-index:2;font-size:88px;color:#eee;transform:rotate(-28deg)}
+section{padding:75px 0}
 .section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:34px}.section-title p{color:#999;margin-top:8px}
+.section-title h2{font-size:34px}
+.section-title p{color:#999;margin-top:8px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:#111;border:1px solid #292929;border-radius:18px;padding:25px}
-.card h3{margin:10px 0}.card p{color:#aaa}
-.price{font-size:28px;color:#e00000;font-weight:900;margin-top:15px}
+.card h3{margin:10px 0 8px}
+.card p{color:#999}
+.price{color:#fff;font-size:25px;font-weight:900;margin-top:15px}
+.campaign{border:1px solid #4a1b1b;background:linear-gradient(135deg,#180808,#111);border-radius:24px;padding:30px}
+.campaign h2{font-size:32px}
+.campaign strong{color:#ff4444}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tattoo-photo{height:280px;border-radius:18px;border:1px solid #292929;overflow:hidden;background:
+radial-gradient(circle at 30% 35%,#555 0 2%,transparent 3%),
+radial-gradient(circle at 65% 60%,#333 0 2%,transparent 3%),
+linear-gradient(135deg,#252525,#0d0d0d);display:flex;align-items:flex-end;padding:18px}
+.tattoo-photo span{font-size:13px;color:#ddd;background:rgba(0,0,0,.7);padding:7px 10px;border-radius:8px}
 .booking{background:#0d0d0d;border:1px solid #303030;border-radius:24px;padding:30px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .full{grid-column:1/-1}
 label{font-size:13px;color:#bbb;display:block;margin-bottom:6px}
-input,select,textarea{width:100%;background:#171717;border:1px solid #333;border-radius:12px;color:#fff;padding:14px;font-size:15px}
+input,select,textarea{width:100%;background:#171717;border:1px solid #333;border-radius:10px;color:#fff;padding:14px;outline:none}
 textarea{min-height:120px;resize:vertical}
-button{border:0}
-.notice{margin-top:18px;color:#888;font-size:12px}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.contact-box{padding:25px;border:1px solid #292929;border-radius:18px;background:#111}
-.contact-box p{margin:8px 0;color:#bbb}
+button{border:0;cursor:pointer}
+.notice{color:#888;font-size:12px;margin-top:14px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-box{background:#111;border:1px solid #292929;border-radius:18px;padding:25px}
+.contact-box p{color:#aaa;margin-top:8px}
 footer{border-top:1px solid #222;padding:25px 0;color:#777;text-align:center;font-size:13px}
-@media(max-width:800px){.navlinks{display:none}.hero-grid,.contact{grid-template-columns:1fr}.cards{grid-template-columns:1fr}form{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding-top:50px}.hero-card{min-height:250px}}
+@media(max-width:800px){
+.links{display:none}.hero-grid{grid-template-columns:1fr}.hero-card{min-height:250px}
+.cards,.gallery,.contact{grid-template-columns:1fr}
+form{grid-template-columns:1fr}.full{grid-column:auto}
+}
 </style>
 </head>
 <body>
+
 <nav>
 <div class="container nav">
 <a class="logo" href="#">emreink<span>.tattoo</span></a>
-<div class="navlinks"><a href="#hizmetler">Hizmetler</a><a href="#kampanya">Kampanya</a><a href="#randevu">Randevu</a><a href="#iletisim">İletişim</a></div>
+<div class="links">
+<a href="#kampanya">Kampanya</a>
+<a href="#galeri">Galeri</a>
+<a href="#hizmetler">Hizmetler</a>
+<a href="#randevu">Randevu</a>
+</div>
 <a class="btn" href="#randevu">Randevu Al</a>
 </div>
 </nav>
@@ -57,33 +83,48 @@ footer{border-top:1px solid #222;padding:25px 0;color:#777;text-align:center;fon
 <header class="hero">
 <div class="container hero-grid">
 <div>
-<div class="kicker">Dövme Sanatı</div>
-<h1>emreink<span>.tattoo</span></h1>
-<p>Hayalindeki dövmeyi profesyonel işçilikle gerçeğe dönüştürelim. Tasarım, minimal, yazı ve özel çalışmalar için randevunu oluştur.</p>
-<a class="btn" href="#randevu">Şimdi Randevu Al →</a>
+<div class="kicker">Tattoo Studio</div>
+<h1>Vücudundaki<br><span>hikâyeyi</span> mürekkeple.</h1>
+<p>Minimal, isim-yazı-tarih ve özel tasarım dövmeler için emreink.tattoo. Fikrini birlikte tasarlayalım.</p>
+<a class="btn" href="#randevu">Şimdi Randevu Al</a>
 </div>
-<div class="hero-card"><div class="tattoo-mark">✦</div></div>
+<div class="hero-card"><div class="needle">✒</div></div>
 </div>
 </header>
 
 <section id="kampanya">
 <div class="container">
-<div class="section-title"><h2>Aralık Ayı Kampanyası</h2><p>Bu aya özel fırsatları kaçırma.</p></div>
-<div class="cards">
-<div class="card"><div>🎁</div><h3>1 Minimal + 1 Hediye</h3><p>Bir minimal dövme yaptır, bir tane hediye kazan.</p><div class="price">2000 TL</div></div>
-<div class="card"><div>✍️</div><h3>İsim / Yazı / Tarih</h3><p>Özel kampanya fiyatıyla dövmelerini yaptır.</p><div class="price">1500 TL</div></div>
-<div class="card"><div>📅</div><h3>Randevunu Ayır</h3><p>Yoğunluk yaşamamak için önceden randevu oluştur.</p><div class="price">Aralık Özel</div></div>
+<div class="campaign">
+<h2>Aralık Ayına Özel Kampanya 🔥</h2>
+<p style="margin-top:10px;color:#bbb">1 minimal dövme yaptırana <strong>1 minimal dövme hediye.</strong></p>
+<p style="margin-top:6px;color:#bbb"><strong>Tek fiyat: 2.000 TL</strong></p>
+<p style="margin-top:6px;color:#bbb">İsim • Yazı • Tarih dövmeleri: <strong>1.500 TL</strong></p>
 </div>
+</div>
+</section>
+
+<section id="galeri">
+<div class="container">
+<div class="section-title"><h2>Dövme Galerisi</h2><p>Çalışmalarımızdan ilham al.</p></div>
+<div class="gallery">
+<div class="tattoo-photo"><span>Minimal & Fine Line</span></div>
+<div class="tattoo-photo"><span>Yazı & İsim</span></div>
+<div class="tattoo-photo"><span>Blackwork</span></div>
+<div class="tattoo-photo"><span>Özel Tasarım</span></div>
+<div class="tattoo-photo"><span>Geometrik</span></div>
+<div class="tattoo-photo"><span>Detaylı Çalışmalar</span></div>
+</div>
+<p class="notice" style="text-align:center;margin-top:18px">Gerçek çalışma fotoğraflarını daha sonra bu galeriye ekleyebiliriz.</p>
 </div>
 </section>
 
 <section id="hizmetler">
 <div class="container">
-<div class="section-title"><h2>Hizmetler</h2><p>İstediğin tarzı birlikte planlayalım.</p></div>
+<div class="section-title"><h2>Hizmetler</h2><p>Tarzına uygun çalışmayı birlikte planlayalım.</p></div>
 <div class="cards">
-<div class="card"><h3>Minimal Dövmeler</h3><p>Sade, ince ve şık tasarımlar.</p></div>
-<div class="card"><h3>İsim & Yazı</h3><p>İsim, tarih, söz ve kişisel yazı tasarımları.</p></div>
-<div class="card"><h3>Özel Tasarım</h3><p>Fikrinden sana özel dövme tasarımına.</p></div>
+<div class="card"><div style="font-size:30px">✦</div><h3>Minimal Dövme</h3><p>İnce çizgi ve sade tasarımlar.</p><div class="price">2.000 TL</div></div>
+<div class="card"><div style="font-size:30px">✍</div><h3>İsim / Yazı / Tarih</h3><p>Kişiye özel yazı ve tarih tasarımları.</p><div class="price">1.500 TL</div></div>
+<div class="card"><div style="font-size:30px">◈</div><h3>Özel Tasarım</h3><p>Fikrinden sana özel dövme tasarımı.</p><div class="price">Teklif Al</div></div>
 </div>
 </div>
 </section>
@@ -92,41 +133,41 @@ footer{border-top:1px solid #222;padding:25px 0;color:#777;text-align:center;fon
 <div class="container">
 <div class="section-title"><h2>Randevu Oluştur</h2><p>Bilgilerini bırak, seninle iletişime geçelim.</p></div>
 <div class="booking">
-<form id="bookingForm">
+<form id="appointment">
 <div><label>Ad Soyad</label><input id="name" required placeholder="Adınız Soyadınız"></div>
 <div><label>Telefon</label><input id="phone" required placeholder="05xx xxx xx xx"></div>
-<div><label>Hizmet</label><select id="service" required><option value="">Seçiniz</option><option>Minimal Dövme</option><option>İsim / Yazı / Tarih</option><option>Özel Tasarım</option><option>Diğer</option></select></div>
-<div><label>Tercih Edilen Tarih</label><input id="date" type="date" required></div>
-<div class="full"><label>Notunuz</label><textarea id="note" placeholder="Dövme fikrinizi, boyutunu veya istediğiniz bölgeyi yazabilirsiniz."></textarea></div>
+<div><label>İstediğin dövme</label><select id="type"><option>Minimal</option><option>İsim / Yazı / Tarih</option><option>Özel Tasarım</option></select></div>
+<div><label>Tercih ettiğin tarih</label><input id="date" type="date" required></div>
+<div class="full"><label>Not / Dövme fikrin</label><textarea id="note" placeholder="Dövmenin boyutu, bölgesi veya fikrin..."></textarea></div>
 <div class="full"><button class="btn" type="submit">Randevu Talebi Gönder</button></div>
 </form>
-<div class="notice">Bu form randevu talebi oluşturur. Kesin randevu için telefonla onay alınması gerekir.</div>
+<p class="notice">Gönder butonu WhatsApp mesajı oluşturacak şekilde hazırlanmıştır. WhatsApp numarasını kendi numaranla değiştirmemiz gerekiyor.</p>
 </div>
 </div>
 </section>
 
-<section id="iletisim">
+<section>
 <div class="container">
-<div class="section-title"><h2>İletişim</h2></div>
 <div class="contact">
-<div class="contact-box"><h3>Telefon</h3><p><a href="tel:+905376198001">0537 619 8001</a></p><p>Randevu ve bilgi için ulaşabilirsiniz.</p></div>
-<div class="contact-box"><h3>Instagram</h3><p><a href="https://instagram.com/emreink.tattoo" target="_blank">@emreink.tattoo</a></p><p>Çalışmalar ve güncel kampanyalar.</p></div>
+<div class="contact-box"><h3>emreink.tattoo</h3><p>Tattoo • Minimal • Custom Design</p></div>
+<div class="contact-box"><h3>Randevu</h3><p>Online randevu formunu doldur, dönüş yapalım.</p></div>
 </div>
 </div>
 </section>
 
-<footer>© 2026 emreink.tattoo · Tüm Hakları Saklıdır.</footer>
+<footer>© 2026 emreink.tattoo • Tüm hakları saklıdır.</footer>
 
 <script>
-document.getElementById("bookingForm").addEventListener("submit", function(e){
- e.preventDefault();
- const name=document.getElementById("name").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const service=document.getElementById("service").value;
- const date=document.getElementById("date").value;
- const note=document.getElementById("note").value.trim();
- const msg=`Merhaba, emreink.tattoo için randevu talebi oluşturmak istiyorum.%0A%0AAd Soyad: ${encodeURIComponent(name)}%0ATelefon: ${encodeURIComponent(phone)}%0AHizmet: ${encodeURIComponent(service)}%0ATarih: ${encodeURIComponent(date)}%0ANot: ${encodeURIComponent(note)}`;
- window.location.href=`https://wa.me/905376198001?text=${msg}`;
+document.getElementById("appointment").addEventListener("submit",function(e){
+e.preventDefault();
+const whatsapp="905XXXXXXXXX";
+const name=document.getElementById("name").value;
+const phone=document.getElementById("phone").value;
+const type=document.getElementById("type").value;
+const date=document.getElementById("date").value;
+const note=document.getElementById("note").value;
+const msg=`Merhaba emreink.tattoo, randevu talebi oluşturmak istiyorum.%0A%0AAd Soyad: ${encodeURIComponent(name)}%0ATelefon: ${encodeURIComponent(phone)}%0ADövme: ${encodeURIComponent(type)}%0ATarih: ${encodeURIComponent(date)}%0ANot: ${encodeURIComponent(note)}`;
+window.open(`https://wa.me/${whatsapp}?text=${msg}`,"_blank");
 });
 </script>
 </body>
